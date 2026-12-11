@@ -1,0 +1,51 @@
+@use 'tokens' as *;
+
+.home-screen { padding-top: 40px; }
+.home-screen__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.folk-collage {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 2px;
+
+  img { display: block; width: 33.333%; height: 33.333%; object-fit: cover; }
+}
+
+.stitch-line { display: block; width: 100%; height: 14px; object-fit: fill; }
+.home-screen .stitch-line { margin-top: 16px; }
+.home-title {
+  margin: 14px 0 0;
+  color: $cream;
+  font-family: $mono;
+  font-size: clamp(60px, 18vw, 74px);
+  font-weight: 700;
+  line-height: .88;
+  letter-spacing: -2px;
+  text-align: center;
+}
+.home-copy {
+  margin: 24px 0 0;
+  color: $cream;
+  font-size: 16px;
+  line-height: 1.12;
+  text-align: center;
+}
+.home-screen__bottom { text-align: center; }
+.home-screen__bottom > p { margin: 0; font-size: 14px; }
+
+@media (max-height: 760px) {
+  .home-screen { padding-top: 20px; }
+  .home-screen__content { margin-bottom: 18px; }
+  .folk-collage { width: min(100%, 42svh); flex: 0 0 auto; }
+  .home-copy { margin-top: 16px; font-size: 16px; }
+  .home-title { font-size: clamp(54px, 17vw, 66px); }
+}

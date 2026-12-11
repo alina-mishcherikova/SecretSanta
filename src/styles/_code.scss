@@ -1,0 +1,36 @@
+@use 'tokens' as *;
+
+.code-screen .screen-intro { margin-top: 30px; }
+.code-boxes { display: flex; justify-content: center; gap: 12px; margin-top: 54px; }
+.code-boxes span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 76px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  color: $navy;
+  background: $cream;
+  font-size: 28px;
+}
+.code-boxes .is-current { border-color: $yellow; }
+.show-code { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 18px auto 0; padding: 8px; border: 0; color: $cream; background: transparent; }
+.code-caption { margin: 4px 0 0; text-align: center; font-size: 14px; }
+.numeric-keypad { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: auto; padding: 26px 0 24px; }
+.numeric-keypad button {
+  display: flex;
+  flex: 0 0 calc(33.333% - 6px);
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  border: 0;
+  border-radius: 12px;
+  color: $cream;
+  background: rgba($cream, .14);
+  font-family: $mono;
+  font-size: 26px;
+}
+.numeric-keypad .key-zero { margin-left: calc(33.333% + 4px); }
+.numeric-keypad .key-delete { background: transparent; }
+.code-screen > .screen-bottom { margin-top: 0; }
