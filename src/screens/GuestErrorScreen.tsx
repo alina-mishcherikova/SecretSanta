@@ -9,7 +9,7 @@ type Props = { guests: Guest[]; onAdd: (name: string) => boolean; onRemove: (id:
 
 export default function GuestErrorScreen({ guests, onAdd, onRemove, onBack }: Props) {
   return (
-    <main className="screen flow-screen">
+    <main className="screen flow-screen guests-screen">
       <Background />
       <ScreenHeader label="Étape 1/3" onBack={onBack} />
       <header className="screen-intro"><h1>Les invités</h1><p>Qui participe au Secret Santa ?</p></header>

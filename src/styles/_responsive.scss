@@ -1,0 +1,172 @@
+@use 'tokens' as *;
+
+/*
+ * Larger screens. Mobile stays the base; these layers only widen and rearrange.
+ *  - tablet: 700px and up (iPad portrait, small laptop windows) — one wider column, bigger type and targets.
+ *  - wide:   1024px and up in landscape (iPad landscape, desktop) — two-column layouts where the screen has two jobs.
+ */
+$tablet: '(min-width: 700px)';
+$wide: '(min-width: 1024px) and (orientation: landscape)';
+
+/* ---------- Tablet ---------- */
+@media #{$tablet} {
+  .screen { padding: 48px 40px 40px; }
+  .screen > :not(.screen-background, .dialog-backdrop) { max-width: 600px; }
+  .flow-screen, .home-screen, .holiday-screen, .envelope-screen { padding-top: 56px; }
+
+  .screen-header { font-size: 15px; }
+  .screen-intro {
+    gap: 14px;
+    h1 { font-size: 48px; letter-spacing: -1px; }
+    p { font-size: 19px; max-width: 46ch; }
+  }
+  .action-button { min-height: 60px; font-size: 21px; }
+  .bottom-note, .home-screen__bottom > p { font-size: 15px; }
+
+  /* Home */
+  .folk-collage { width: min(100%, 46svh); margin: 0 auto; }
+  .home-title { font-size: clamp(74px, 11vw, 104px); }
+  .home-copy { max-width: 46ch; font-size: 18px; line-height: 1.3; }
+
+  /* Guests */
+  .guest-entry input, .add-button { height: 52px; }
+  .add-button { width: 52px; flex-basis: 52px; }
+  .guest-entry input { font-size: 17px; }
+  .guest-row { min-height: 64px; font-size: 18px; }
+  .guest-list--ready { max-height: min(46svh, 520px); }
+
+  /* Draw */
+  .patch-card { flex-basis: calc((100% - 24px) / 3); height: clamp(130px, 19svh, 200px); }
+  .patch-card__name { min-height: 38px; font-size: 17px; }
+  .progress-dots span { width: 28px; height: 28px; }
+
+  /* Organizer code */
+  .code-boxes { gap: 16px; }
+  .code-boxes span { width: 80px; height: 92px; font-size: 34px; border-radius: 16px; }
+  .numeric-keypad { width: 100%; max-width: 420px; align-self: center; gap: 12px; }
+  .numeric-keypad button { flex-basis: calc(33.333% - 8px); height: 66px; }
+  .numeric-keypad .key-zero { margin-left: calc(33.333% + 4px); }
+  .code-screen > .screen-bottom { max-width: 420px; }
+
+  /* Envelope: keep it within the viewport height so the letter always has room to land. */
+  .envelope-stage { width: min(100%, 68svh); margin: auto; }
+  .envelope-screen .screen-intro h1 { font-size: 54px; }
+  .envelope-after { max-width: 420px; width: 100%; margin: 0 auto; }
+
+  /* Summary */
+  .summary-home { min-height: 44px; padding: 0 14px; font-size: 14px; }
+  .pair-row { min-height: 72px; padding: 10px 14px; }
+  .pair-person { font-size: 17px; }
+  .pair-person img { width: 52px; height: 52px; flex-basis: 52px; }
+
+  /* Holiday */
+  .holiday-artwork img { width: min(28%, 22svh); }
+  .holiday-copy h1 { font-size: clamp(72px, 11vw, 104px); }
+  .holiday-copy span { font-size: 19px; }
+
+  /* Dialogs */
+  .dialog { max-width: 400px; padding: 32px; }
+  .dialog h2 { font-size: 26px; }
+  .mini-keypad { gap: 8px; }
+  .mini-keypad button { flex-basis: calc(33.333% - 6px); height: 48px; font-size: 18px; }
+}
+
+/* Short tablets/laptops: pull things in rather than letting the page scroll. */
+@media #{$tablet} and (max-height: 800px) {
+  .screen-intro h1 { font-size: 42px; }
+  .code-boxes { margin-top: 32px; }
+  .numeric-keypad { padding: 18px 0; }
+  .numeric-keypad button { height: 56px; }
+}
+
+/* ---------- Wide (landscape tablet, desktop) ---------- */
+@media #{$wide} {
+  .screen { padding: 56px 64px; }
+  .screen > :not(.screen-background, .dialog-backdrop) { max-width: 900px; }
+
+  /* Two-column screens: a grid instead of the stacked column. */
+  .home-screen, .guests-screen, .code-screen {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    align-items: start;
+    column-gap: clamp(48px, 7vw, 112px);
+    > :not(.screen-background, .dialog-backdrop) { width: 100%; max-width: none; }
+  }
+
+  /* Home: collage on the left, title and call to action on the right. */
+  .home-screen {
+    grid-template-columns: minmax(0, min(520px, 72svh)) minmax(0, 440px);
+    grid-template-areas:
+      'collage stitch'
+      'collage title'
+      'collage copy'
+      'collage bottom';
+    padding-top: 56px;
+  }
+  .home-screen__content { display: contents; }
+  .folk-collage { grid-area: collage; width: 100%; align-self: center; border-radius: 4px; }
+  .home-screen .stitch-line { grid-area: stitch; margin-top: 0; align-self: end; }
+  .home-title { grid-area: title; margin-top: 24px; text-align: left; font-size: clamp(80px, 8vw, 116px); }
+  .home-copy { grid-area: copy; margin-top: 28px; text-align: left; }
+  .home-screen__bottom { grid-area: bottom; margin-top: 40px; align-items: flex-start; text-align: left; }
+  .home-screen__bottom .action-button { width: auto; padding-inline: 32px; }
+
+  /* Guests: the form on the left, the list grows on the right. */
+  .guests-screen {
+    grid-template-columns: minmax(0, 440px) minmax(0, 460px);
+    grid-template-areas:
+      'head list'
+      'intro list'
+      'entry list'
+      'bottom list';
+  }
+  .guests-screen > .screen-header { grid-area: head; }
+  .guests-screen > .screen-intro { grid-area: intro; }
+  .guests-screen > .guest-entry-wrap { grid-area: entry; }
+  .guests-screen > .guest-list, .guests-screen > .guest-empty-state { grid-area: list; align-self: center; margin: 0; }
+  .guests-screen > .guest-empty-state { padding: 48px 24px; border: 1.5px dashed rgba($cream, .45); border-radius: 16px; }
+  .guests-screen > .screen-bottom { grid-area: bottom; align-self: end; margin-top: 40px; padding-top: 0; }
+  .guest-list--ready { max-height: min(70svh, 640px); padding-right: 4px; }
+
+  /* Organizer code: explanation on the left, keypad on the right. */
+  .code-screen {
+    grid-template-columns: minmax(0, 440px) minmax(0, 380px);
+    grid-template-areas:
+      'head pad'
+      'intro pad'
+      'boxes pad'
+      'show pad'
+      'caption pad'
+      '. button';
+  }
+  .code-screen > .screen-header { grid-area: head; }
+  .code-screen > .screen-intro { grid-area: intro; }
+  .code-screen > .code-boxes { grid-area: boxes; justify-content: flex-start; margin-top: 40px; }
+  .code-screen > .show-code { grid-area: show; justify-self: start; width: auto; margin: 18px 0 0 -8px; }
+  .code-screen > .code-caption { grid-area: caption; text-align: left; }
+  .code-screen > .numeric-keypad { grid-area: pad; align-self: center; margin: 0; padding: 0; }
+  .code-screen > .screen-bottom { grid-area: button; margin-top: 24px; }
+
+  /* Draw: four patches a row. */
+  .draw-screen > :not(.screen-background, .dialog-backdrop) { max-width: 920px; }
+  .patch-list { justify-content: center; gap: 16px; margin-top: 36px; }
+  .patch-card { flex-basis: calc((100% - 48px) / 4); height: clamp(130px, 21svh, 220px); }
+  .draw-screen > .screen-bottom { margin-top: auto; }
+  @media (max-height: 860px) {
+    .draw-screen .screen-intro { margin-top: 12px; }
+    .patch-list { gap: 12px; margin-top: 24px; }
+    .patch-card { flex-basis: calc((100% - 48px) / 5); height: clamp(110px, 20svh, 170px); }
+  }
+
+  /* Summary: duos in two columns, actions stay a comfortable width. */
+  .summary-screen > :not(.screen-background, .dialog-backdrop) { max-width: 920px; }
+  .summary-screen > .pair-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .summary-screen > .screen-bottom { max-width: 420px; }
+
+  /* Single-column screens keep a readable width. */
+  .envelope-screen > :not(.screen-background, .dialog-backdrop),
+  .holiday-screen > :not(.screen-background, .dialog-backdrop) { max-width: 640px; }
+  .holiday-artwork { margin-top: 8svh; }
+  .holiday-screen > .holiday-actions { max-width: 420px; }
+}
