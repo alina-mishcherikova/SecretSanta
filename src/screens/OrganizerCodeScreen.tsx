@@ -3,6 +3,7 @@ import { useState } from 'react'
 import ActionButton from '../components/ActionButton'
 import Background from '../components/Background'
 import ScreenHeader from '../components/ScreenHeader'
+import useKeypadKeys from '../hooks/useKeypadKeys'
 
 type Props = { onBack: () => void; onContinue: (code: string) => void }
 
@@ -12,6 +13,7 @@ export default function OrganizerCodeScreen({ onBack, onContinue }: Props) {
   function press(key: string) {
     setCode((current) => key === 'delete' ? current.slice(0, -1) : current.length < 4 ? current + key : current)
   }
+  useKeypadKeys({ onKey: press, onSubmit: () => { if (code.length === 4) onContinue(code) } })
   return (
     <main className="screen flow-screen code-screen">
       <Background />
