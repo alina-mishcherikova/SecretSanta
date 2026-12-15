@@ -27,6 +27,14 @@
 }
 .screen-background--home { background-image: linear-gradient(rgba(168, 54, 26, .8), rgba(168, 54, 26, .8)), url('/images/hero.png'); }
 
+.screen-background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/images/texture.jpg') center / cover;
+  opacity: .2;
+}
+
 .screen-header {
   display: flex;
   align-items: center;
