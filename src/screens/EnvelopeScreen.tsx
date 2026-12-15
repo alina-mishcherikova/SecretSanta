@@ -120,23 +120,23 @@ export default function EnvelopeScreen({ giver, pair, onClose, onDone }: Props) 
         transition={{ duration: reduceMotion ? .2 : .7, ease: expoOut, delay: reduceMotion ? 0 : .08 }}
       >
         <button className="envelope-hit" onClick={open} type="button" disabled={phase !== 'closed'} aria-label={`Ouvrir l’enveloppe de ${giver.name}`} />
-        <img className="envelope-part envelope-back" src="/images/envelope/back.webp" alt="" />
+        <img className="envelope-part envelope-back" src={`${import.meta.env.BASE_URL}images/envelope/back.webp`} alt="" />
         <motion.span className="envelope-part envelope-flap-hinge" style={{ rotateX: flapAngle, zIndex: flapLayer }}>
           <span className="envelope-flap-tilt">
-            <img className="envelope-flap envelope-flap--closed" src="/images/envelope/flap-closed.webp" alt="" />
-            <img className="envelope-flap envelope-flap--open" src="/images/envelope/flap-open.webp" alt="" />
+            <img className="envelope-flap envelope-flap--closed" src={`${import.meta.env.BASE_URL}images/envelope/flap-closed.webp`} alt="" />
+            <img className="envelope-flap envelope-flap--open" src={`${import.meta.env.BASE_URL}images/envelope/flap-open.webp`} alt="" />
           </span>
         </motion.span>
         <div className="letter" ref={letterRef} aria-hidden="true">
           <img className="letter-art" src={pair.receiver.art} alt="" />
           <div className="letter-paper">
-            <img className="stitch-line" src="/images/stitch.svg" alt="" />
+            <img className="stitch-line" src={`${import.meta.env.BASE_URL}images/stitch.svg`} alt="" />
             <p>Tu offres un cadeau à</p>
             <strong className="letter-name" style={{ fontSize: nameSize(pair.receiver.name) } as CSSProperties}>{pair.receiver.name}</strong>
-            <img className="stitch-line" src="/images/stitch.svg" alt="" />
+            <img className="stitch-line" src={`${import.meta.env.BASE_URL}images/stitch.svg`} alt="" />
           </div>
         </div>
-        <img className="envelope-part envelope-front" src="/images/envelope/front.webp" alt="" />
+        <img className="envelope-part envelope-front" src={`${import.meta.env.BASE_URL}images/envelope/front.webp`} alt="" />
       </motion.div>
 
       <footer className="screen-bottom envelope-footer">

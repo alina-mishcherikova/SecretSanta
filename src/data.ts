@@ -1,15 +1,15 @@
 import type { Guest, Pair } from './types'
 
 export const artwork = [
-  '/images/star.png',
-  '/images/kalyna.png',
-  '/images/mittens.png',
-  '/images/birds.png',
-  '/images/teapot.png',
-  '/images/house.png',
-  '/images/snowflake.png',
-  '/images/moon.png',
-  '/images/ornament.png',
+  `${import.meta.env.BASE_URL}images/star.png`,
+  `${import.meta.env.BASE_URL}images/kalyna.png`,
+  `${import.meta.env.BASE_URL}images/mittens.png`,
+  `${import.meta.env.BASE_URL}images/birds.png`,
+  `${import.meta.env.BASE_URL}images/teapot.png`,
+  `${import.meta.env.BASE_URL}images/house.png`,
+  `${import.meta.env.BASE_URL}images/snowflake.png`,
+  `${import.meta.env.BASE_URL}images/moon.png`,
+  `${import.meta.env.BASE_URL}images/ornament.png`,
 ]
 
 export function makePairs(guests: Guest[]): Pair[] {

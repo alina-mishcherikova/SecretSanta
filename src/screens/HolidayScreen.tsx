@@ -11,9 +11,9 @@ export default function HolidayScreen({ onSummary, onHome }: Props) {
     <main className="screen holiday-screen">
       <Background home />
       <div className="holiday-artwork" aria-hidden="true">
-        {['star.png', 'kalyna.png', 'ornament.png'].map((image, index) => <motion.img key={image} initial={reduceMotion ? false : { opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduceMotion ? 0 : .5, delay: reduceMotion ? 0 : index * .09 }} src={`/images/${image}`} alt="" />)}
+        {['star.png', 'kalyna.png', 'ornament.png'].map((image, index) => <motion.img key={image} initial={reduceMotion ? false : { opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduceMotion ? 0 : .5, delay: reduceMotion ? 0 : index * .09 }} src={`${import.meta.env.BASE_URL}images/${image}`} alt="" />)}
       </div>
-      <img className="holiday-stitch" src="/images/stitch.svg" alt="" />
+      <img className="holiday-stitch" src={`${import.meta.env.BASE_URL}images/stitch.svg`} alt="" />
       <div className="holiday-copy">
         <p>Le tirage est terminé</p>
         <h1>Joyeuses<br />fêtes !</h1>

@@ -16,9 +16,9 @@ export default function HomeScreen({ onStart }: Props) {
       <Background home />
       <div className="home-screen__content">
         <div className="folk-collage" aria-label="Illustrations de Noël">
-          {tiles.map((tile, index) => <motion.img key={tile} src={`/images/${tile}`} alt="" initial={reduceMotion ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduceMotion ? 0 : .42, delay: reduceMotion ? 0 : index * .035, ease: 'easeOut' }} />)}
+          {tiles.map((tile, index) => <motion.img key={tile} src={`${import.meta.env.BASE_URL}images/${tile}`} alt="" initial={reduceMotion ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduceMotion ? 0 : .42, delay: reduceMotion ? 0 : index * .035, ease: 'easeOut' }} />)}
         </div>
-        <img className="stitch-line" src="/images/stitch.svg" alt="" />
+        <img className="stitch-line" src={`${import.meta.env.BASE_URL}images/stitch.svg`} alt="" />
         <h1 className="home-title">Secret<br />Santa</h1>
         <p className="home-copy">Tirez au sort le nom d’une personne à qui vous offrirez un cadeau. Gardez son identité secrète jusqu’au jour J, où chacun découvrira son Secret Santa !</p>
       </div>
