@@ -9,7 +9,7 @@ export default function HolidayScreen({ onSummary, onHome }: Props) {
 
   return (
     <main className="screen holiday-screen">
-      <Background home />
+      <Background />
       <div className="holiday-artwork" aria-hidden="true">
         {['star.png', 'kalyna.png', 'ornament.png'].map((image, index) => <motion.img key={image} initial={reduceMotion ? false : { opacity: 0, scale: .88 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduceMotion ? 0 : .5, delay: reduceMotion ? 0 : index * .09 }} src={`${import.meta.env.BASE_URL}images/${image}`} alt="" />)}
       </div>

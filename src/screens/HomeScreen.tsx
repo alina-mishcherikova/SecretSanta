@@ -13,7 +13,7 @@ export default function HomeScreen({ onStart }: Props) {
 
   return (
     <main className="screen home-screen">
-      <Background home />
+      <Background />
       <div className="home-screen__content">
         <div className="folk-collage" aria-label="Illustrations de Noël">
           {tiles.map((tile, index) => <motion.img key={tile} src={`${import.meta.env.BASE_URL}images/${tile}`} alt="" initial={reduceMotion ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: reduceMotion ? 0 : .42, delay: reduceMotion ? 0 : index * .035, ease: 'easeOut' }} />)}
